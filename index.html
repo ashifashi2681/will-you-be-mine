@@ -1,0 +1,264 @@
+<!DOCTYPE html>
+<html lang="en">
+	<head>
+		<meta charset="UTF-8" />
+		<meta
+			name="viewport"
+			content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no" />
+		<title>My Valentine 💖</title>
+
+		<style>
+			body {
+				margin: 0;
+				font-family: "Comic Sans MS", cursive, sans-serif;
+				background: linear-gradient(135deg, #ff758c, #ff7eb3);
+				height: 100vh;
+				overflow: hidden;
+				display: flex;
+				align-items: center;
+				justify-content: center;
+				text-align: center;
+				color: #fff;
+			}
+
+			.container {
+				padding: 20px;
+				max-width: 350px;
+			}
+
+			h1 {
+				font-size: 2rem;
+				margin-bottom: 10px;
+				animation: bounce 1s infinite alternate;
+			}
+
+			@keyframes bounce {
+				from {
+					transform: translateY(0);
+				}
+				to {
+					transform: translateY(-5px);
+				}
+			}
+
+			.typing {
+				font-size: 1.2rem;
+				min-height: 60px;
+				white-space: pre-line;
+			}
+
+			.buttons {
+				margin-top: 25px;
+			}
+
+			button {
+				padding: 12px 20px;
+				margin: 8px;
+				border: none;
+				border-radius: 40px;
+				font-size: 1rem;
+				cursor: pointer;
+				transition: 0.2s;
+			}
+
+			#yesBtn {
+				background: #ff4d6d;
+				color: white;
+			}
+			#noBtn {
+				background: #6c757d;
+				color: white;
+			}
+
+			button:active {
+				transform: scale(0.95);
+			}
+
+			/* Floating hearts */
+			.heart {
+				position: absolute;
+				bottom: -10px;
+				font-size: 18px;
+				animation: floatUp linear infinite;
+			}
+
+			@keyframes floatUp {
+				to {
+					transform: translateY(-110vh) rotate(360deg);
+					opacity: 0;
+				}
+			}
+
+			/* Modal */
+			.modal {
+				position: fixed;
+				inset: 0;
+				background: rgba(0, 0, 0, 0.6);
+				display: none;
+				align-items: center;
+				justify-content: center;
+				padding: 20px;
+			}
+
+			.modal-content {
+				background: white;
+				color: #ff4d6d;
+				padding: 20px;
+				border-radius: 20px;
+				max-width: 320px;
+				animation: pop 0.4s ease;
+			}
+
+			@keyframes pop {
+				from {
+					transform: scale(0.5);
+					opacity: 0;
+				}
+				to {
+					transform: scale(1);
+					opacity: 1;
+				}
+			}
+
+			.close {
+				margin-top: 15px;
+				background: #ff4d6d;
+				color: white;
+			}
+
+			.final-message {
+				display: none;
+				margin-top: 15px;
+				font-size: 1.4rem;
+				animation: fade 1s forwards;
+			}
+
+			@keyframes fade {
+				from {
+					opacity: 0;
+					transform: scale(0.7);
+				}
+				to {
+					opacity: 1;
+					transform: scale(1);
+				}
+			}
+		</style>
+	</head>
+
+	<body>
+		<div class="container">
+			<h1>💖 Happy Valentine 💖</h1>
+			<div class="typing" id="typingText"></div>
+
+			<div class="buttons">
+				<button id="yesBtn">Yes 😍</button>
+				<button id="noBtn">No 😒</button>
+			</div>
+
+			<div class="final-message" id="finalMsg">
+				I knew it! You love me more 😎❤️
+			</div>
+		</div>
+
+		<!-- Love Letter Modal -->
+		<div class="modal" id="loveModal">
+			<div class="modal-content">
+				<h2>💌 My Love Letter</h2>
+				<p>
+					Dear Love,
+					<br /><br />
+					You are the WiFi to my heart ❤️ Without you, my life has no
+					connection 😭
+					<br /><br />
+					I promise to share my food, memes, and even my charger 🔌
+					Forever yours... (unless you steal my fries 🍟😤)
+					<br /><br />
+					Love you always 💕
+				</p>
+				<button class="close" onclick="closeModal()">Close 💖</button>
+			</div>
+		</div>
+
+		<!-- Background Music -->
+		<audio id="bgMusic" src="music.mp3" loop></audio>
+
+		<script>
+			// Autoplay music (mobile fallback on first tap)
+			const music = document.getElementById("bgMusic");
+			document.addEventListener(
+				"click",
+				() => {
+					music.play().catch(() => {});
+				},
+				{ once: true }
+			);
+
+			// Typing effect
+			const text = [
+				"Hey Rashidhaaa 😏",
+				"I have one serious question...",
+				"Will you be my Valentine? 💘",
+			];
+			let line = 0,
+				char = 0;
+			const typingEl = document.getElementById("typingText");
+
+			function typeEffect() {
+				if (line < text.length) {
+					if (char < text[line].length) {
+						typingEl.textContent += text[line].charAt(char);
+						char++;
+						setTimeout(typeEffect, 50);
+					} else {
+						setTimeout(() => {
+							typingEl.textContent += "\n";
+							line++;
+							char = 0;
+							typeEffect();
+						}, 700);
+					}
+				}
+			}
+			typeEffect();
+
+			// Floating hearts
+			function createHeart() {
+				const heart = document.createElement("div");
+				heart.classList.add("heart");
+				heart.innerHTML = "❤️";
+				heart.style.left = Math.random() * 100 + "vw";
+				heart.style.fontSize = Math.random() * 15 + 15 + "px";
+				heart.style.animationDuration = Math.random() * 3 + 3 + "s";
+				document.body.appendChild(heart);
+				setTimeout(() => heart.remove(), 6000);
+			}
+			setInterval(createHeart, 400);
+
+			// Funny NO button escaping
+			const noBtn = document.getElementById("noBtn");
+			noBtn.addEventListener("touchstart", moveNo);
+			noBtn.addEventListener("mouseover", moveNo);
+
+			function moveNo() {
+				const x =
+					Math.random() * (window.innerWidth - noBtn.offsetWidth);
+				const y =
+					Math.random() * (window.innerHeight - noBtn.offsetHeight);
+				noBtn.style.position = "absolute";
+				noBtn.style.left = x + "px";
+				noBtn.style.top = y + "px";
+			}
+
+			// YES button -> show modal
+			document.getElementById("yesBtn").addEventListener("click", () => {
+				document.getElementById("finalMsg").style.display = "block";
+				document.getElementById("loveModal").style.display = "flex";
+			});
+
+			function closeModal() {
+				document.getElementById("loveModal").style.display = "none";
+			}
+		</script>
+	</body>
+</html>
